@@ -5,6 +5,7 @@ name: 2 · Render video
 on:
   workflow_dispatch:
     inputs:
+      short: { description: "which short (airport, pump)", default: "pump" }
       chunks: { description: "parallel chunks", default: "24" }
       scale: { description: "1 = 1080x1920", default: "1" }
   push:
@@ -17,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       frames: ${{ steps.n.outputs.frames }}
+      short: ${{ steps.n.outputs.short }}
+      comp: ${{ steps.n.outputs.comp }}
+      file: ${{ steps.n.outputs.file }}
       chunks: ${{ steps.n.outputs.chunks }}
       matrix: ${{ steps.n.outputs.matrix }}
     steps:
@@ -24,7 +28,16 @@ jobs:
       - id: n
         run: |
           C="${{ github.event.inputs.chunks || '24' }}"
-          F=$(python3 -c "import json,math;W=json.load(open('remotion/src/shorts/airport/words.json'));print(math.ceil(W[-1]['end']*30)+2)")
+          S="${{ github.event.inputs.short }}"
+          [ -z "$S" ] && S=$(sed -n 's/^short=//p' render-request.txt | head -1)
+          [ -z "$S" ] && S=airport
+          case "$S" in
+            airport) COMP=AirportShort; x ;;
+            pump) COMP=PumpShort; FILE=why-london-took-the-handle-off-a-pump.mp4 ;;
+            *) echo "unknown short $S"; exit 1 ;;
+          esac
+          echo "short=$S" >> "$GITHUB_OUTPUT"; echo "comp=$COMP" >> "$GITHUB_OUTPUT"; echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          F=$(python3 -c "import json,math;W=json.load(open('remotion/src/shorts/$S/words.json'));print(math.ceil(W[-1]['end']*30)+2)")
           echo "frames=$F" >> "$GITHUB_OUTPUT"
           echo "chunks=$C" >> "$GITHUB_OUTPUT"
           echo "matrix=$(python3 -c "import json;print(json.dumps({'chunk':list(range($C))}))")" >> "$GITHUB_OUTPUT"
@@ -49,7 +62,7 @@ jobs:
           S=$(( K * F / C )); E=$(( (K + 1) * F / C - 1 ))
           N=$(printf "%03d" $K)
           echo "chunk $K: frames $S-$E"
-          npx remotion render src/index.ts AirportShort ../chunk_$N.mp4 --frames=$S-$E \
+          npx remotion render src/index.ts ${{ needs.plan.outputs.comp }} ../chunk_$N.mp4 --frames=$S-$E \
             --scale=${{ github.event.inputs.scale || '1' }} --gl=swangle --concurrency=1 --timeout=240000 \
             --codec=h264 --crf=10 --muted --browser-executable=/usr/bin/google-chrome \
             --props='{"captions":true,"motionBlur":true}' --log=info
@@ -58,6 +71,8 @@ jobs:
   stitch:
     needs: [plan, render]
     runs-on: ubuntu-latest
+    env:
+      OUT: ${{ needs.plan.outputs.file }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -69,26 +84,26 @@ jobs:
           cat list.txt
           F=${{ needs.plan.outputs.frames }}
           DUR=$(python3 -c "print($F/30)")
-          ffmpeg -y -f concat -safe 0 -i list.txt -i remotion/public/airport/mix.wav -map 0:v:0 -map 1:a:0 \
+          ffmpeg -y -f concat -safe 0 -i list.txt -i remotion/public/${{ needs.plan.outputs.short }}/mix.wav -map 0:v:0 -map 1:a:0 \
             -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 \
-            -t "$DUR" -movflags +faststart why-houston-made-you-walk-farther.mp4
-          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,nb_frames -of compact why-houston-made-you-walk-farther.mp4
+            -t "$DUR" -movflags +faststart "$OUT"
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,nb_frames -of compact "$OUT"
       - uses: actions/upload-artifact@v4
-        with: { name: final-video, path: why-houston-made-you-walk-farther.mp4 }
+        with: { name: final-video, path: "${{ needs.plan.outputs.file }}" }
       - name: Publish as a Release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release create "render-${{ github.run_number }}" why-houston-made-you-walk-farther.mp4 \
-            --title "Why Houston Made You Walk Farther (render ${{ github.run_number }})" \
+          gh release create "render-${{ github.run_number }}" "$OUT" \
+            --title "${{ needs.plan.outputs.short }} (render ${{ github.run_number }})" \
             --notes "1080x1920, 30 fps, ${{ needs.plan.outputs.frames }} frames. Rendered by GitHub Actions."
       - name: Put the video on the output branch
         run: |
-          cp why-houston-made-you-walk-farther.mp4 /tmp/v.mp4
+          cp "$OUT" /tmp/v.mp4
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan output
           git rm -rfq .
-          cp /tmp/v.mp4 why-houston-made-you-walk-farther.mp4
-          git add why-houston-made-you-walk-farther.mp4
+          cp /tmp/v.mp4 "$OUT"
+          git add "$OUT"
           git commit -m "Render ${{ github.run_number }}"
           git push -f origin output

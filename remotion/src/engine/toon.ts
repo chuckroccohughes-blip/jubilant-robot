@@ -8,14 +8,15 @@ export const TOON_H = 800; // feet touch y = 790
 
 export type Expr =
   | "neutral" | "happy" | "angry" | "smug" | "shocked" | "stare" | "bored" | "proud" | "idea" | "worried" | "blink";
-export type Costume = "traveler" | "boss" | "manager" | "handler";
+export type Costume = "traveler" | "boss" | "manager" | "handler" | "doctor" | "gent" | "worker" | "dress" | "inmate";
 export type Pose = "stand" | "walk" | "point" | "cross" | "up" | "hold" | "hips";
-export type Prop = "none" | "stopwatch" | "letter" | "suitcase" | "phone";
+export type Prop = "none" | "stopwatch" | "letter" | "suitcase" | "phone" | "notebook" | "hanky" | "mug" | "bucket" | "wrench" | "bag";
 
 export type ToonSpec = {
   costume: Costume;
   color?: string; // torso colour for travelers
-  hair?: "none" | "tuft" | "bob" | "spikes";
+  hair?: "none" | "tuft" | "bob" | "spikes" | "whiskers";
+  hat?: "none" | "tophat" | "bonnet" | "flatcap";
   expr?: Expr;
   pose?: Pose;
   phase?: number; // walk phase 0..7
@@ -145,6 +146,8 @@ function drawHair(g: CanvasRenderingContext2D, hair: ToonSpec["hair"]) {
     g.beginPath(); g.arc(x, y, r + 5, deg(178), deg(362)); g.lineTo(x + r + 5, y + 26); g.lineTo(x + r - 16, y + 26);
     g.quadraticCurveTo(x + r - 20, y - 52, x + 10, y - 62); g.quadraticCurveTo(x - 50, y - 60, x - r + 16, y + 26);
     g.lineTo(x - r - 5, y + 26); g.closePath(); g.fill();
+  } else if (hair === "whiskers") {
+    for (const sgn of [-1, 1]) { g.beginPath(); g.ellipse(x + sgn * (r - 10), y + 34, 10, 30, sgn * 0.15, 0, Math.PI * 2); g.fill(); }
   } else if (hair === "spikes") {
     g.beginPath(); g.moveTo(x - 70, y - 75);
     for (let i = 0; i < 5; i++) { g.lineTo(x - 56 + i * 30, y - r - 26); g.lineTo(x - 40 + i * 30, y - r + 8); }
@@ -154,7 +157,14 @@ function drawHair(g: CanvasRenderingContext2D, hair: ToonSpec["hair"]) {
 
 function drawTorso(g: CanvasRenderingContext2D, s: ToonSpec) {
   const { x, y, w, h } = TORSO;
-  const base = s.costume === "boss" ? "#4b4f5a" : s.costume === "manager" ? "#2f4a7a" : s.costume === "handler" ? "#3a4048" : s.color ?? "#e0702e";
+  const base = s.costume === "boss" ? "#4b4f5a" : s.costume === "manager" ? "#2f4a7a" : s.costume === "handler" ? "#3a4048"
+    : s.costume === "doctor" ? "#1c1d22" : s.costume === "gent" ? s.color ?? "#3b2f2a" : s.costume === "inmate" ? "#8a8f96"
+    : s.costume === "worker" ? s.color ?? "#7a5a3a" : s.color ?? "#e0702e";
+  if (s.costume === "dress") {
+    // long skirt over the legs, fitted bodice
+    g.beginPath(); g.moveTo(x + 14, y + 120); g.lineTo(x - 40, y + 470); g.quadraticCurveTo(x + w / 2, y + 500, x + w + 40, y + 470); g.lineTo(x + w - 14, y + 120); g.closePath();
+    g.fillStyle = s.color ?? "#2a2a33"; g.fill(); g.lineWidth = LW; g.strokeStyle = INK; g.stroke();
+  }
   rrect(g, x, y, w, h, 34);
   g.fillStyle = base; g.fill();
   if (s.costume === "boss" || s.costume === "manager") {
@@ -163,6 +173,20 @@ function drawTorso(g: CanvasRenderingContext2D, s: ToonSpec) {
     g.beginPath(); g.moveTo(x + w / 2 - 10, y + 14); g.lineTo(x + w / 2 + 10, y + 14); g.lineTo(x + w / 2 + 14, y + 92);
     g.lineTo(x + w / 2, y + 112); g.lineTo(x + w / 2 - 14, y + 92); g.closePath();
     g.fillStyle = s.costume === "boss" ? "#c8312b" : "#e7b52c"; g.fill();
+  }
+  if (s.costume === "doctor" || s.costume === "gent") {
+    // white shirt V, dark waistcoat, black cravat, coat lapels
+    g.beginPath(); g.moveTo(x + w / 2 - 30, y + 4); g.lineTo(x + w / 2, y + 80); g.lineTo(x + w / 2 + 30, y + 4); g.closePath(); g.fillStyle = "#f4f4f4"; g.fill();
+    g.fillStyle = s.costume === "doctor" ? "#5a2e2e" : "#2a3440"; g.fillRect(x + w / 2 - 26, y + 60, 52, 120);
+    g.beginPath(); g.ellipse(x + w / 2, y + 22, 22, 10, 0, 0, Math.PI * 2); g.fillStyle = s.costume === "doctor" ? INK : "#f4f4f4"; g.fill();
+    for (let i = 0; i < 3; i++) dot(g, x + w / 2, y + 92 + i * 30, 5, "#d8b45a");
+  }
+  if (s.costume === "worker") {
+    g.save(); rrect(g, x, y, w, h, 34); g.clip();
+    g.fillStyle = "#e9e1cf"; g.fillRect(x + 18, y + 70, w - 36, h); g.restore();
+  }
+  if (s.costume === "inmate") {
+    g.fillStyle = "#6c7178"; for (let i = 0; i < 4; i++) g.fillRect(x + 6, y + 40 + i * 52, w - 12, 12);
   }
   if (s.costume === "handler") {
     g.save(); rrect(g, x, y, w, h, 34); g.clip();
@@ -185,6 +209,23 @@ function drawProp(g: CanvasRenderingContext2D, s: ToonSpec, hand: [number, numbe
     g.save(); g.translate(hx, hy - 10); g.rotate(-0.25);
     g.fillStyle = "#fff"; g.fillRect(-36, -24, 72, 48); g.lineWidth = 6; g.strokeStyle = INK; g.strokeRect(-36, -24, 72, 48);
     line(g, [[-36, -24], [0, 4], [36, -24]], 5); g.restore();
+  } else if (s.prop === "notebook") {
+    g.save(); g.translate(hx, hy - 16); g.rotate(-0.15); g.fillStyle = "#6b3e1f"; g.fillRect(-30, -40, 60, 78);
+    g.fillStyle = "#f6efd9"; g.fillRect(-24, -34, 50, 66); g.lineWidth = 5; g.strokeStyle = INK; g.strokeRect(-30, -40, 60, 78);
+    for (let i = 0; i < 4; i++) line(g, [[-18, -22 + i * 14], [18, -22 + i * 14]], 2, "#888"); g.restore();
+  } else if (s.prop === "hanky") {
+    g.beginPath(); g.moveTo(hx - 30, hy - 30); g.lineTo(hx + 30, hy - 36); g.lineTo(hx + 26, hy + 20); g.lineTo(hx - 26, hy + 24); g.closePath();
+    g.fillStyle = "#f4f4f4"; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
+  } else if (s.prop === "mug") {
+    rrect(g, hx - 24, hy - 60, 48, 62, 6); g.fillStyle = "#e3b23c"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.ellipse(hx, hy - 62, 28, 12, 0, 0, Math.PI * 2); g.fillStyle = "#fffaf0"; g.fill(); g.stroke();
+  } else if (s.prop === "bucket") {
+    g.beginPath(); g.moveTo(hx - 34, hy); g.lineTo(hx + 34, hy); g.lineTo(hx + 26, hy + 70); g.lineTo(hx - 26, hy + 70); g.closePath();
+    g.fillStyle = "#8c96a0"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+  } else if (s.prop === "wrench") {
+    line(g, [[hx, hy], [hx + 10, hy - 80]], 12, "#7d858d"); g.beginPath(); g.arc(hx + 12, hy - 90, 16, 0, Math.PI * 2); g.lineWidth = 8; g.strokeStyle = "#7d858d"; g.stroke();
+  } else if (s.prop === "bag") {
+    rrect(g, hx - 40, hy, 80, 60, 10); g.fillStyle = "#6b3e1f"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
   } else if (s.prop === "phone") {
     rrect(g, hx - 16, hy - 50, 32, 56, 8); g.fillStyle = "#222"; g.fill();
   }
@@ -245,6 +286,20 @@ export function drawToon(s: ToonSpec): HTMLCanvasElement {
   g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = "#ffffff"; g.fill();
   g.lineWidth = LW; g.strokeStyle = INK; g.stroke();
   drawHair(g, s.hair);
+  if (s.hat === "tophat") {
+    // sits low on the head so the tall crown fits the canvas
+    rrect(g, x - 52, y - r - 40, 104, 92, 6); g.fillStyle = INK; g.fill();
+    g.fillStyle = "#7a2b2b"; g.fillRect(x - 52, y - r + 30, 104, 16);
+    rrect(g, x - 82, y - r + 44, 164, 18, 9); g.fillStyle = INK; g.fill();
+  } else if (s.hat === "bonnet") {
+    // a crescent framing the top of the face, ribbons under the chin
+    g.beginPath(); g.arc(x, y + 4, r + 18, deg(165), deg(375)); g.arc(x, y + 22, r - 22, deg(375), deg(165), true); g.closePath();
+    g.fillStyle = "#2a2a33"; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
+    line(g, [[x - r + 4, y + 40], [x - 16, y + 100]], 6, "#2a2a33"); line(g, [[x + r - 4, y + 40], [x + 16, y + 100]], 6, "#2a2a33");
+  } else if (s.hat === "flatcap") {
+    g.beginPath(); g.arc(x, y - 36, r - 4, deg(190), deg(350)); g.closePath(); g.fillStyle = "#5b4a3a"; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+    rrect(g, x - 20, y - 66, 120, 20, 10); g.fill(); g.stroke();
+  }
   if (s.costume === "handler") {
     g.beginPath(); g.arc(x, y - 30, r - 2, deg(195), deg(345)); g.closePath(); g.fillStyle = "#ff7a12"; g.fill(); g.lineWidth = 8; g.stroke();
     rrect(g, x - 12, y - 64, 130, 22, 10); g.fill(); g.stroke();
@@ -271,7 +326,7 @@ export function toonTexture(s: ToonSpec): THREE.CanvasTexture {
 }
 
 // ---------- effect cards: flat 2D sprites that live in the 3D scene ----------
-export type Fx = "bulb" | "cobweb" | "question" | "sparkle" | "letter" | "check" | "speed";
+export type Fx = "bulb" | "cobweb" | "question" | "sparkle" | "letter" | "check" | "speed" | "microbe" | "miasma" | "cross" | "exclaim";
 export function drawFx(kind: Fx): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = 256; c.height = 256;
@@ -309,6 +364,22 @@ export function drawFx(kind: Fx): HTMLCanvasElement {
   } else if (kind === "check") {
     g.beginPath(); g.arc(128, 128, 100, 0, Math.PI * 2); g.fillStyle = "#33c46a"; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
     line(g, [[76, 132], [114, 170], [184, 92]], 22, "#fff");
+  } else if (kind === "microbe") {
+    g.beginPath();
+    for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI * 2, rr = 70 + Math.sin(a * 5) * 10; i ? g.lineTo(128 + Math.cos(a) * rr * 1.3, 128 + Math.sin(a) * rr * 0.8) : g.moveTo(128 + Math.cos(a) * rr * 1.3, 128 + Math.sin(a) * rr * 0.8); }
+    g.closePath(); g.fillStyle = "#79d64a"; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+    for (let i = 0; i < 5; i++) line(g, [[30 - i * 2, 100 + i * 14], [4, 96 + i * 18]], 6);
+    dot(g, 150, 112, 15, "#fff"); dot(g, 196, 112, 15, "#fff"); dot(g, 154, 114, 7); dot(g, 200, 114, 7);
+    g.beginPath(); g.arc(176, 150, 22, deg(20), deg(160)); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
+  } else if (kind === "miasma") {
+    for (const [px, py, r, a] of [[90, 170, 60, 0.5], [150, 120, 70, 0.45], [120, 60, 50, 0.4], [180, 190, 45, 0.5]]) {
+      g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fillStyle = `rgba(150,190,90,${a})`; g.fill();
+    }
+  } else if (kind === "cross") {
+    line(g, [[40, 40], [216, 216]], 34, "#e23b2e"); line(g, [[216, 40], [40, 216]], 34, "#e23b2e");
+  } else if (kind === "exclaim") {
+    g.font = "900 210px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.lineWidth = 14; g.strokeStyle = INK; g.strokeText("!", 128, 136); g.fillStyle = "#ffd23c"; g.fillText("!", 128, 136);
   } else if (kind === "speed") {
     for (let i = 0; i < 5; i++) line(g, [[30 + i * 6, 50 + i * 40], [226, 50 + i * 40]], 8, "rgba(255,255,255,.9)");
   }

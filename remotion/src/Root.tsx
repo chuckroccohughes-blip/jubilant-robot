@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Composition } from "remotion";
 import { AIRPORT_FRAMES, AirportShort, FPS } from "./shorts/airport/Short";
 import { drawToon, ToonSpec } from "./engine/toon";
+import { PUMP_FRAMES, PumpShort } from "./shorts/pump/Short";
 
 // QA sheet: every costume and expression on one page, to check the character style at a glance
 const ToonSheet: React.FC = () => {
@@ -14,6 +15,12 @@ const ToonSheet: React.FC = () => {
     { costume: "handler", expr: "happy", pose: "up" },
     { costume: "traveler", color: "#3d8fd6", pose: "walk", phase: 2, prop: "suitcase", expr: "proud" },
     { costume: "traveler", color: "#7a5cc7", pose: "hips", expr: "angry", hair: "bob" },
+    { costume: "doctor", hat: "tophat", hair: "whiskers", pose: "hold", prop: "notebook" },
+    { costume: "gent", hat: "tophat", hair: "whiskers", expr: "smug", pose: "hold", prop: "hanky" },
+    { costume: "dress", hat: "bonnet", color: "#2a2a33", expr: "happy", pose: "up" },
+    { costume: "worker", hat: "flatcap", expr: "proud", pose: "up", prop: "mug" },
+    { costume: "inmate", hair: "tuft", expr: "neutral" },
+    { costume: "worker", hat: "flatcap", color: "#4a5a3a", pose: "hold", prop: "wrench" },
   ];
   return (
     <AbsoluteFill style={{ background: "#7fa7c9", flexDirection: "row", flexWrap: "wrap", alignContent: "flex-start", padding: 20 }}>
@@ -25,6 +32,8 @@ const ToonSheet: React.FC = () => {
 export const Root: React.FC = () => (
   <>
     <Composition id="AirportShort" component={AirportShort} durationInFrames={AIRPORT_FRAMES} fps={FPS} width={1080} height={1920}
+      defaultProps={{ captions: true, motionBlur: true }} />
+    <Composition id="PumpShort" component={PumpShort} durationInFrames={PUMP_FRAMES} fps={30} width={1080} height={1920}
       defaultProps={{ captions: true, motionBlur: true }} />
     <Composition id="ToonSheet" component={ToonSheet} durationInFrames={1} fps={30} width={1080} height={1900} />
   </>

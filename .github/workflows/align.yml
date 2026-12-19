@@ -1,11 +1,11 @@
-# Step 1: time every script word to the voice recording, then rebuild the soundtrack with the voice.
-# Runs whenever voice/voice.wav, the script or the sound code changes. Commits words.json + mix.wav.
+# Step 1: for every short that has a voice (voice/<short>.wav) and a script (remotion/src/shorts/<short>/script.txt):
+# time every script word to the voice, then rebuild that short's soundtrack (audio/cues_<short>.json).
 name: 1 · Align voice and build soundtrack
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["voice/**", "remotion/src/shorts/airport/script.txt", "audio/**", "tools/words.py"]
+    paths: ["voice/**", "remotion/src/shorts/*/script.txt", "audio/**", "tools/words.py"]
 permissions:
   contents: write
 jobs:
@@ -16,14 +16,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install faster-whisper numpy scipy
-      - name: Align script words to the voice
-        run: python tools/words.py align remotion/src/shorts/airport/script.txt voice/voice.wav remotion/src/shorts/airport/words.json
-      - name: Build the soundtrack (voice + music + sfx + room tone, -14 LUFS)
-        run: python audio/mix.py --words remotion/src/shorts/airport/words.json --cues audio/cues_airport.json --voice voice/voice.wav --out remotion/public/airport
+      - name: Align and mix every short
+        run: |
+          for v in voice/*.wav; do
+            s=$(basename "$v" .wav); d=remotion/src/shorts/$s
+            [ -f "$d/script.txt" ] && [ -f "audio/cues_$s.json" ] || { echo "skip $s"; continue; }
+            echo "== $s"
+            python tools/words.py align "$d/script.txt" "$v" "$d/words.json"
+            python audio/mix.py --words "$d/words.json" --cues "audio/cues_$s.json" --voice "$v" --out "remotion/public/$s"
+          done
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add remotion/src/shorts/airport/words.json remotion/public/airport/mix.wav remotion/public/airport/cues.md
-          git commit -m "Align words to voice and rebuild soundtrack" || echo "nothing changed"
+          git add remotion/src/shorts/*/words.json remotion/public/*/mix.wav remotion/public/*/cues.md
+          git commit -m "Align words to voice and rebuild soundtracks" || echo "nothing changed"
           git push

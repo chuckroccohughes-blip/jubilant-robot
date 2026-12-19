@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 out/
 remotion/public/airport/stems/
 __pycache__/
