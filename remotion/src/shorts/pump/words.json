@@ -1,1237 +1,1237 @@
 [
 {
 "w": "Hundreds",
-"start": 0.05,
-"end": 0.362
+"start": 0.0,
+"end": 0.32
 },
 {
 "w": "of",
-"start": 0.389,
-"end": 0.568
+"start": 0.32,
+"end": 0.5
 },
 {
 "w": "people",
-"start": 0.583,
-"end": 0.851
+"start": 0.5,
+"end": 0.82
 },
 {
 "w": "were",
-"start": 0.874,
-"end": 1.097
+"start": 0.82,
+"end": 1.04
 },
 {
 "w": "dying",
-"start": 1.117,
-"end": 1.361
+"start": 1.04,
+"end": 1.3
 },
 {
 "w": "in",
-"start": 1.382,
-"end": 1.561
+"start": 1.3,
+"end": 1.54
 },
 {
 "w": "London,",
-"start": 1.577,
-"end": 1.844
+"start": 1.54,
+"end": 1.8
 },
 {
 "w": "and",
-"start": 1.928,
-"end": 2.129
+"start": 2.04,
+"end": 2.1
 },
 {
 "w": "one",
-"start": 2.146,
-"end": 2.348
+"start": 2.1,
+"end": 2.32
 },
 {
 "w": "doctor",
-"start": 2.365,
-"end": 2.632
+"start": 2.32,
+"end": 2.56
 },
 {
 "w": "said",
-"start": 2.656,
-"end": 2.879
+"start": 2.56,
+"end": 2.82
 },
 {
 "w": "the",
-"start": 2.898,
-"end": 3.1
+"start": 2.82,
+"end": 2.96
 },
 {
 "w": "killer",
-"start": 3.117,
-"end": 3.384
+"start": 2.96,
+"end": 3.22
 },
 {
 "w": "was",
-"start": 3.408,
-"end": 3.608
+"start": 3.22,
+"end": 3.44
 },
 {
 "w": "hiding",
-"start": 3.625,
-"end": 3.893
+"start": 3.44,
+"end": 3.74
 },
 {
 "w": "inside",
-"start": 3.916,
-"end": 4.183
+"start": 3.74,
+"end": 4.14
 },
 {
 "w": "a",
-"start": 4.207,
-"end": 4.364
+"start": 4.14,
+"end": 4.3
 },
 {
 "w": "water",
-"start": 4.377,
-"end": 4.623
+"start": 4.3,
+"end": 4.56
 },
 {
 "w": "pump.",
-"start": 4.644,
-"end": 4.867
+"start": 4.56,
+"end": 4.86
 },
 {
 "w": "You",
-"start": 5.047,
-"end": 5.248
+"start": 5.04,
+"end": 5.08
 },
 {
 "w": "see,",
-"start": 5.265,
-"end": 5.467
+"start": 5.08,
+"end": 5.26
 },
 {
 "w": "it's",
-"start": 5.544,
-"end": 5.767
+"start": 5.46,
+"end": 5.62
 },
 {
 "w": "1854,",
-"start": 5.787,
-"end": 6.009
+"start": 5.62,
+"end": 6.44
 },
 {
 "w": "and",
-"start": 6.088,
-"end": 6.29
+"start": 6.78,
+"end": 7.0
 },
 {
 "w": "cholera",
-"start": 6.307,
-"end": 6.596
+"start": 7.0,
+"end": 7.3
 },
 {
 "w": "is",
-"start": 6.622,
-"end": 6.801
+"start": 7.3,
+"end": 7.54
 },
 {
 "w": "tearing",
-"start": 6.816,
-"end": 7.106
+"start": 7.54,
+"end": 7.92
 },
 {
 "w": "through",
-"start": 7.131,
-"end": 7.42
+"start": 7.92,
+"end": 8.22
 },
 {
 "w": "Soho.",
-"start": 7.446,
-"end": 7.669
+"start": 8.22,
+"end": 8.58
 },
 {
 "w": "In",
-"start": 7.848,
-"end": 8.027
+"start": 8.74,
+"end": 8.86
 },
 {
 "w": "ten",
-"start": 8.043,
-"end": 8.243
+"start": 8.86,
+"end": 9.1
 },
 {
 "w": "days,",
-"start": 8.261,
-"end": 8.484
+"start": 9.1,
+"end": 9.4
 },
 {
 "w": "five",
-"start": 8.563,
-"end": 8.787
+"start": 9.58,
+"end": 9.79
 },
 {
 "w": "hundred",
-"start": 8.806,
-"end": 9.095
+"start": 9.79,
+"end": 10.0
 },
 {
 "w": "people",
-"start": 9.121,
-"end": 9.388
+"start": 10.0,
+"end": 10.46
 },
 {
 "w": "are",
-"start": 9.411,
-"end": 9.613
+"start": 10.46,
+"end": 10.7
 },
 {
 "w": "dead.",
-"start": 9.63,
-"end": 9.853
+"start": 10.7,
+"end": 10.94
 },
 {
 "w": "Everybody",
-"start": 10.033,
-"end": 10.366
+"start": 11.1,
+"end": 11.34
 },
 {
 "w": "knows",
-"start": 10.395,
-"end": 10.64
+"start": 11.34,
+"end": 11.64
 },
 {
 "w": "the",
-"start": 10.661,
-"end": 10.862
+"start": 11.64,
+"end": 11.86
 },
 {
 "w": "cause:",
-"start": 10.88,
-"end": 11.125
+"start": 11.86,
+"end": 12.1
 },
 {
 "w": "bad",
-"start": 11.206,
-"end": 11.408
+"start": 12.38,
+"end": 12.52
 },
 {
 "w": "air",
-"start": 11.425,
-"end": 11.626
+"start": 12.52,
+"end": 12.82
 },
 {
 "w": "rising",
-"start": 11.644,
-"end": 11.911
+"start": 12.82,
+"end": 13.22
 },
 {
 "w": "off",
-"start": 11.934,
-"end": 12.136
+"start": 13.22,
+"end": 13.4
 },
 {
 "w": "the",
-"start": 12.153,
-"end": 12.354
+"start": 13.4,
+"end": 13.56
 },
 {
 "w": "gutters.",
-"start": 12.372,
-"end": 12.661
+"start": 13.56,
+"end": 13.88
 },
 {
 "w": "So",
-"start": 12.845,
-"end": 13.024
+"start": 13.98,
+"end": 14.2
 },
 {
 "w": "thousands",
-"start": 13.04,
-"end": 13.374
+"start": 14.2,
+"end": 14.56
 },
 {
 "w": "run.",
-"start": 13.403,
-"end": 13.604
+"start": 14.56,
+"end": 14.98
 },
 {
 "w": "But",
-"start": 13.781,
-"end": 13.983
+"start": 15.14,
+"end": 15.26
 },
 {
 "w": "the",
-"start": 14.0,
-"end": 14.201
+"start": 15.26,
+"end": 15.34
 },
 {
 "w": "people",
-"start": 14.219,
-"end": 14.486
+"start": 15.34,
+"end": 15.54
 },
 {
 "w": "who",
-"start": 14.509,
-"end": 14.711
+"start": 15.54,
+"end": 15.7
 },
 {
 "w": "stay",
-"start": 14.728,
-"end": 14.951
+"start": 15.7,
+"end": 16.08
 },
 {
 "w": "keep",
-"start": 14.971,
-"end": 15.193
+"start": 16.08,
+"end": 16.36
 },
 {
 "w": "dying.",
-"start": 15.212,
-"end": 15.458
+"start": 16.36,
+"end": 16.74
 },
 {
 "w": "So",
-"start": 15.639,
-"end": 15.818
+"start": 16.94,
+"end": 17.04
 },
 {
 "w": "one",
-"start": 15.834,
-"end": 16.035
+"start": 17.04,
+"end": 17.28
 },
 {
 "w": "doctor",
-"start": 16.052,
-"end": 16.32
+"start": 17.28,
+"end": 17.5
 },
 {
 "w": "knocks",
-"start": 16.343,
-"end": 16.61
+"start": 17.5,
+"end": 17.78
 },
 {
 "w": "on",
-"start": 16.634,
-"end": 16.813
+"start": 17.78,
+"end": 18.06
 },
 {
 "w": "doors",
-"start": 16.828,
-"end": 17.074
+"start": 18.06,
+"end": 18.28
 },
 {
 "w": "and",
-"start": 17.095,
-"end": 17.296
+"start": 18.28,
+"end": 18.54
 },
 {
 "w": "asks",
-"start": 17.314,
-"end": 17.536
+"start": 18.54,
+"end": 18.78
 },
 {
 "w": "every",
-"start": 17.555,
-"end": 17.801
+"start": 18.78,
+"end": 19.16
 },
 {
 "w": "family",
-"start": 17.822,
-"end": 18.089
+"start": 19.16,
+"end": 19.5
 },
 {
 "w": "one",
-"start": 18.113,
-"end": 18.314
+"start": 19.5,
+"end": 19.86
 },
 {
 "w": "question:",
-"start": 18.331,
-"end": 18.643
+"start": 19.86,
+"end": 20.22
 },
 {
 "w": "where",
-"start": 18.73,
-"end": 18.975
+"start": 20.46,
+"end": 20.56
 },
 {
 "w": "did",
-"start": 18.997,
-"end": 19.198
+"start": 20.56,
+"end": 20.68
 },
 {
 "w": "you",
-"start": 19.215,
-"end": 19.417
+"start": 20.68,
+"end": 20.8
 },
 {
 "w": "get",
-"start": 19.434,
-"end": 19.635
+"start": 20.8,
+"end": 20.92
 },
 {
 "w": "your",
-"start": 19.653,
-"end": 19.875
+"start": 20.92,
+"end": 21.08
 },
 {
 "w": "water?",
-"start": 19.894,
-"end": 20.14
+"start": 21.08,
+"end": 21.34
 },
 {
 "w": "He",
-"start": 20.321,
-"end": 20.5
+"start": 21.48,
+"end": 21.56
 },
 {
 "w": "marks",
-"start": 20.516,
-"end": 20.761
+"start": 21.56,
+"end": 21.78
 },
 {
 "w": "each",
-"start": 20.782,
-"end": 21.006
+"start": 21.78,
+"end": 22.06
 },
 {
 "w": "death",
-"start": 21.025,
-"end": 21.27
+"start": 22.06,
+"end": 22.32
 },
 {
 "w": "on",
-"start": 21.292,
-"end": 21.471
+"start": 22.32,
+"end": 22.48
 },
 {
 "w": "a",
-"start": 21.486,
-"end": 21.643
+"start": 22.48,
+"end": 22.6
 },
 {
 "w": "map,",
-"start": 21.657,
-"end": 21.858
+"start": 22.6,
+"end": 22.8
 },
 {
 "w": "and",
-"start": 21.936,
-"end": 22.137
+"start": 22.92,
+"end": 23.02
 },
 {
 "w": "the",
-"start": 22.154,
-"end": 22.355
+"start": 23.02,
+"end": 23.12
 },
 {
 "w": "dots",
-"start": 22.372,
-"end": 22.595
+"start": 23.12,
+"end": 23.38
 },
 {
 "w": "pile",
-"start": 22.615,
-"end": 22.838
+"start": 23.38,
+"end": 23.72
 },
 {
 "w": "up",
-"start": 22.857,
-"end": 23.036
+"start": 23.72,
+"end": 23.94
 },
 {
 "w": "around",
-"start": 23.052,
-"end": 23.319
+"start": 23.94,
+"end": 24.16
 },
 {
 "w": "one",
-"start": 23.343,
-"end": 23.544
+"start": 24.16,
+"end": 24.52
 },
 {
 "w": "pump",
-"start": 23.561,
-"end": 23.785
+"start": 24.52,
+"end": 24.8
 },
 {
 "w": "on",
-"start": 23.804,
-"end": 23.983
+"start": 24.8,
+"end": 25.06
 },
 {
 "w": "Broad",
-"start": 23.999,
-"end": 24.244
+"start": 25.06,
+"end": 25.16
 },
 {
 "w": "Street.",
-"start": 24.265,
-"end": 24.532
+"start": 25.16,
+"end": 25.46
 },
 {
 "w": "He",
-"start": 24.715,
-"end": 24.894
+"start": 25.6,
+"end": 25.66
 },
 {
 "w": "takes",
-"start": 24.91,
-"end": 25.155
+"start": 25.66,
+"end": 25.84
 },
 {
 "w": "his",
-"start": 25.176,
-"end": 25.378
+"start": 25.84,
+"end": 26.02
 },
 {
 "w": "map",
-"start": 25.395,
-"end": 25.596
+"start": 26.02,
+"end": 26.18
 },
 {
 "w": "to",
-"start": 25.614,
-"end": 25.793
+"start": 26.18,
+"end": 26.34
 },
 {
 "w": "the",
-"start": 25.808,
-"end": 26.01
+"start": 26.34,
+"end": 26.44
 },
 {
 "w": "parish",
-"start": 26.027,
-"end": 26.294
+"start": 26.44,
+"end": 26.7
 },
 {
 "w": "board.",
-"start": 26.318,
-"end": 26.563
+"start": 26.7,
+"end": 26.96
 },
 {
 "w": "\"Water?\"",
-"start": 26.744,
-"end": 26.989
+"start": 27.2,
+"end": 27.42
 },
 {
 "w": "one",
-"start": 27.01,
-"end": 27.211
+"start": 27.64,
+"end": 27.78
 },
 {
 "w": "says.",
-"start": 27.229,
-"end": 27.452
+"start": 27.78,
+"end": 28.04
 },
 {
 "w": "\"Everyone",
-"start": 27.631,
-"end": 27.943
-},
-{
-"w": "knows",
-"start": 27.97,
-"end": 28.215
-},
-{
-"w": "it's",
-"start": 28.237,
+"start": 28.04,
 "end": 28.46
 },
 {
+"w": "knows",
+"start": 28.46,
+"end": 28.72
+},
+{
+"w": "it's",
+"start": 28.72,
+"end": 28.96
+},
+{
 "w": "the",
-"start": 28.479,
-"end": 28.681
+"start": 28.96,
+"end": 29.08
 },
 {
 "w": "air.\"",
-"start": 28.698,
-"end": 28.899
+"start": 29.08,
+"end": 29.4
 },
 {
 "w": "But",
-"start": 28.917,
-"end": 29.118
+"start": 29.62,
+"end": 29.62
 },
 {
 "w": "the",
-"start": 29.135,
-"end": 29.336
+"start": 29.62,
+"end": 29.74
 },
 {
 "w": "clues",
-"start": 29.353,
-"end": 29.598
+"start": 29.74,
+"end": 30.02
 },
 {
 "w": "are",
-"start": 29.62,
-"end": 29.821
+"start": 30.02,
+"end": 30.18
 },
 {
 "w": "strange.",
-"start": 29.838,
-"end": 30.128
+"start": 30.18,
+"end": 30.7
 },
 {
 "w": "A",
-"start": 30.313,
-"end": 30.47
+"start": 31.0,
+"end": 31.0
 },
 {
 "w": "nearby",
-"start": 30.484,
-"end": 30.751
+"start": 31.0,
+"end": 31.18
 },
 {
 "w": "workhouse",
-"start": 30.774,
-"end": 31.108
+"start": 31.18,
+"end": 31.74
 },
 {
 "w": "holds",
-"start": 31.137,
-"end": 31.382
+"start": 31.74,
+"end": 31.98
 },
 {
 "w": "five",
-"start": 31.404,
-"end": 31.626
+"start": 31.98,
+"end": 32.19
 },
 {
 "w": "hundred",
-"start": 31.645,
-"end": 31.935
+"start": 32.19,
+"end": 32.4
 },
 {
 "w": "people.",
-"start": 31.96,
-"end": 32.227
+"start": 32.4,
+"end": 32.96
 },
 {
 "w": "Only",
-"start": 32.411,
-"end": 32.634
+"start": 33.08,
+"end": 33.26
 },
 {
 "w": "five",
-"start": 32.653,
-"end": 32.877
+"start": 33.26,
+"end": 33.58
 },
 {
 "w": "die.",
-"start": 32.896,
-"end": 33.097
+"start": 33.58,
+"end": 33.94
 },
 {
 "w": "It",
-"start": 33.275,
-"end": 33.454
+"start": 34.1,
+"end": 34.22
 },
 {
 "w": "has",
-"start": 33.469,
-"end": 33.671
+"start": 34.22,
+"end": 34.38
 },
 {
 "w": "its",
-"start": 33.688,
-"end": 33.888
+"start": 34.38,
+"end": 34.52
 },
 {
 "w": "own",
-"start": 33.906,
-"end": 34.107
+"start": 34.52,
+"end": 34.7
 },
 {
 "w": "well.",
-"start": 34.124,
-"end": 34.348
+"start": 34.7,
+"end": 34.92
 },
 {
 "w": "The",
-"start": 34.527,
-"end": 34.728
+"start": 35.1,
+"end": 35.18
 },
 {
 "w": "brewery",
-"start": 34.746,
-"end": 35.035
+"start": 35.18,
+"end": 35.42
 },
 {
 "w": "on",
-"start": 35.06,
-"end": 35.239
+"start": 35.42,
+"end": 35.68
 },
 {
 "w": "that",
-"start": 35.255,
-"end": 35.478
+"start": 35.68,
+"end": 35.82
 },
 {
 "w": "street:",
-"start": 35.498,
-"end": 35.765
+"start": 35.82,
+"end": 36.06
 },
 {
 "w": "seventy",
-"start": 35.848,
-"end": 36.138
+"start": 36.32,
+"end": 36.54
 },
 {
 "w": "workers,",
-"start": 36.163,
-"end": 36.451
+"start": 36.54,
+"end": 36.94
 },
 {
 "w": "none",
-"start": 36.537,
-"end": 36.76
+"start": 37.36,
+"end": 37.4
 },
 {
 "w": "seriously",
-"start": 36.779,
-"end": 37.113
+"start": 37.4,
+"end": 37.86
 },
 {
 "w": "sick.",
-"start": 37.142,
-"end": 37.365
+"start": 37.86,
+"end": 38.22
 },
 {
 "w": "They",
-"start": 37.545,
-"end": 37.768
+"start": 38.3,
+"end": 38.38
 },
 {
 "w": "drink",
-"start": 37.787,
-"end": 38.033
+"start": 38.38,
+"end": 38.58
 },
 {
 "w": "free",
-"start": 38.054,
-"end": 38.277
+"start": 38.58,
+"end": 38.82
 },
 {
 "w": "beer.",
-"start": 38.297,
-"end": 38.52
+"start": 38.82,
+"end": 39.08
 },
 {
 "w": "Then,",
-"start": 38.698,
-"end": 38.922
+"start": 39.28,
+"end": 39.48
 },
 {
 "w": "miles",
-"start": 39.001,
-"end": 39.246
+"start": 39.64,
+"end": 39.98
 },
 {
 "w": "away,",
-"start": 39.268,
-"end": 39.491
+"start": 39.98,
+"end": 40.34
 },
 {
 "w": "a",
-"start": 39.57,
-"end": 39.727
+"start": 40.54,
+"end": 40.62
 },
 {
 "w": "widow",
-"start": 39.741,
-"end": 39.986
+"start": 40.62,
+"end": 40.86
 },
 {
 "w": "dies.",
-"start": 40.008,
-"end": 40.231
+"start": 40.86,
+"end": 41.18
 },
 {
 "w": "She",
-"start": 40.41,
-"end": 40.612
+"start": 41.4,
+"end": 41.58
 },
 {
 "w": "loved",
-"start": 40.629,
-"end": 40.873
+"start": 41.58,
+"end": 41.88
 },
 {
 "w": "Broad",
-"start": 40.895,
-"end": 41.14
+"start": 41.88,
+"end": 42.12
 },
 {
 "w": "Street",
-"start": 41.161,
-"end": 41.429
+"start": 42.12,
+"end": 42.36
 },
 {
 "w": "water",
-"start": 41.452,
-"end": 41.697
+"start": 42.36,
+"end": 42.62
 },
 {
 "w": "so",
-"start": 41.719,
-"end": 41.898
+"start": 42.62,
+"end": 42.96
 },
 {
 "w": "much,",
-"start": 41.913,
-"end": 42.137
+"start": 42.96,
+"end": 43.24
 },
 {
 "w": "she",
-"start": 42.216,
-"end": 42.417
+"start": 43.36,
+"end": 43.5
 },
 {
 "w": "had",
-"start": 42.435,
-"end": 42.636
+"start": 43.5,
+"end": 43.64
 },
 {
 "w": "it",
-"start": 42.653,
-"end": 42.832
+"start": 43.64,
+"end": 43.82
 },
 {
 "w": "carted",
-"start": 42.848,
-"end": 43.115
+"start": 43.82,
+"end": 44.08
 },
 {
 "w": "to",
-"start": 43.139,
-"end": 43.317
+"start": 44.08,
+"end": 44.22
 },
 {
 "w": "her",
-"start": 43.332,
-"end": 43.534
+"start": 44.22,
+"end": 44.36
 },
 {
 "w": "daily.",
-"start": 43.551,
-"end": 43.796
+"start": 44.36,
+"end": 44.62
 },
 {
 "w": "The",
-"start": 43.978,
-"end": 44.179
+"start": 44.8,
+"end": 44.88
 },
 {
 "w": "board",
-"start": 44.196,
-"end": 44.442
+"start": 44.88,
+"end": 45.1
 },
 {
 "w": "gives",
-"start": 44.463,
-"end": 44.708
+"start": 45.1,
+"end": 45.38
 },
 {
 "w": "in.",
-"start": 44.73,
-"end": 44.909
+"start": 45.38,
+"end": 45.64
 },
 {
 "w": "The",
-"start": 45.084,
-"end": 45.286
+"start": 45.76,
+"end": 45.84
 },
 {
 "w": "next",
-"start": 45.303,
-"end": 45.526
+"start": 45.84,
+"end": 45.98
 },
 {
 "w": "day,",
-"start": 45.545,
-"end": 45.746
+"start": 45.98,
+"end": 46.26
 },
 {
 "w": "the",
-"start": 45.823,
-"end": 46.025
+"start": 46.38,
+"end": 46.48
 },
 {
 "w": "handle",
-"start": 46.042,
-"end": 46.309
+"start": 46.48,
+"end": 46.76
 },
 {
 "w": "comes",
-"start": 46.333,
-"end": 46.578
+"start": 46.76,
+"end": 47.04
 },
 {
 "w": "off.",
-"start": 46.599,
-"end": 46.801
+"start": 47.04,
+"end": 47.3
 },
 {
 "w": "You",
-"start": 46.978,
-"end": 47.179
+"start": 47.42,
+"end": 47.5
 },
 {
 "w": "see,",
-"start": 47.197,
-"end": 47.398
+"start": 47.5,
+"end": 47.68
 },
 {
 "w": "cholera",
-"start": 47.475,
-"end": 47.765
+"start": 48.02,
+"end": 48.2
 },
 {
 "w": "doesn't",
-"start": 47.79,
-"end": 48.078
+"start": 48.2,
+"end": 48.58
 },
 {
 "w": "float.",
-"start": 48.104,
-"end": 48.349
+"start": 48.58,
+"end": 48.84
 },
 {
 "w": "It",
-"start": 48.53,
-"end": 48.709
+"start": 49.02,
+"end": 49.12
 },
 {
 "w": "swims.",
-"start": 48.725,
-"end": 48.97
+"start": 49.12,
+"end": 49.7
 },
 {
 "w": "A",
-"start": 49.152,
-"end": 49.309
+"start": 49.78,
+"end": 49.88
 },
 {
 "w": "sick",
-"start": 49.322,
-"end": 49.546
+"start": 49.88,
+"end": 50.1
 },
 {
 "w": "baby",
-"start": 49.565,
-"end": 49.788
+"start": 50.1,
+"end": 50.38
 },
 {
 "w": "lives",
-"start": 49.808,
-"end": 50.053
+"start": 50.38,
+"end": 50.58
 },
 {
 "w": "a",
-"start": 50.074,
-"end": 50.23
+"start": 50.58,
+"end": 50.76
 },
 {
 "w": "few",
-"start": 50.244,
-"end": 50.445
+"start": 50.76,
+"end": 50.94
 },
 {
 "w": "doors",
-"start": 50.463,
-"end": 50.708
+"start": 50.94,
+"end": 51.18
 },
 {
 "w": "from",
-"start": 50.729,
-"end": 50.953
+"start": 51.18,
+"end": 51.4
 },
 {
 "w": "the",
-"start": 50.972,
-"end": 51.173
+"start": 51.4,
+"end": 51.52
 },
 {
 "w": "pump,",
-"start": 51.191,
-"end": 51.414
+"start": 51.52,
+"end": 51.72
 },
 {
 "w": "and",
-"start": 51.493,
-"end": 51.695
+"start": 51.9,
+"end": 51.94
 },
 {
 "w": "her",
-"start": 51.712,
-"end": 51.913
+"start": 51.94,
+"end": 52.06
 },
 {
 "w": "mother",
-"start": 51.931,
-"end": 52.198
+"start": 52.06,
+"end": 52.28
 },
 {
 "w": "tips",
-"start": 52.221,
-"end": 52.445
+"start": 52.28,
+"end": 52.58
 },
 {
 "w": "the",
-"start": 52.464,
-"end": 52.664
+"start": 52.58,
+"end": 52.76
 },
 {
 "w": "wash",
-"start": 52.682,
-"end": 52.905
+"start": 52.76,
+"end": 52.94
 },
 {
 "w": "water",
-"start": 52.924,
-"end": 53.17
+"start": 52.94,
+"end": 53.22
 },
 {
 "w": "into",
-"start": 53.191,
-"end": 53.414
+"start": 53.22,
+"end": 53.44
 },
 {
 "w": "a",
-"start": 53.434,
-"end": 53.591
+"start": 53.44,
+"end": 53.64
 },
 {
 "w": "cesspool",
-"start": 53.604,
-"end": 53.916
+"start": 53.64,
+"end": 54.02
 },
 {
 "w": "three",
-"start": 53.943,
-"end": 54.188
+"start": 54.02,
+"end": 54.38
 },
 {
 "w": "feet",
-"start": 54.21,
-"end": 54.433
+"start": 54.38,
+"end": 54.62
 },
 {
 "w": "from",
-"start": 54.452,
-"end": 54.676
+"start": 54.62,
+"end": 54.82
 },
 {
 "w": "the",
-"start": 54.695,
-"end": 54.895
+"start": 54.82,
+"end": 54.96
 },
 {
 "w": "well.",
-"start": 54.913,
-"end": 55.136
+"start": 54.96,
+"end": 55.14
 },
 {
 "w": "The",
-"start": 55.315,
-"end": 55.517
+"start": 55.14,
+"end": 55.36
 },
 {
 "w": "bricks",
-"start": 55.534,
-"end": 55.801
+"start": 55.36,
+"end": 55.58
 },
 {
 "w": "have",
-"start": 55.825,
-"end": 56.048
+"start": 55.58,
+"end": 55.76
 },
 {
 "w": "rotted,",
-"start": 56.067,
-"end": 56.335
+"start": 55.76,
+"end": 56.1
 },
 {
 "w": "so",
-"start": 56.418,
-"end": 56.597
+"start": 56.28,
+"end": 56.36
 },
 {
 "w": "every",
-"start": 56.613,
-"end": 56.858
+"start": 56.36,
+"end": 56.7
 },
 {
 "w": "pull",
-"start": 56.879,
-"end": 57.103
+"start": 56.7,
+"end": 56.9
 },
 {
 "w": "of",
-"start": 57.122,
-"end": 57.3
+"start": 56.9,
+"end": 57.0
 },
 {
 "w": "the",
-"start": 57.316,
-"end": 57.517
+"start": 57.0,
+"end": 57.12
 },
 {
 "w": "handle",
-"start": 57.534,
-"end": 57.802
+"start": 57.12,
+"end": 57.42
 },
 {
 "w": "draws",
-"start": 57.825,
-"end": 58.07
+"start": 57.42,
+"end": 57.74
 },
 {
 "w": "it",
-"start": 58.092,
-"end": 58.271
+"start": 57.74,
+"end": 57.92
 },
 {
 "w": "into",
-"start": 58.286,
-"end": 58.51
+"start": 57.92,
+"end": 58.12
 },
 {
 "w": "the",
-"start": 58.529,
-"end": 58.73
+"start": 58.12,
+"end": 58.26
 },
 {
 "w": "neighborhood's",
-"start": 58.748,
-"end": 59.192
+"start": 58.26,
+"end": 58.76
 },
 {
 "w": "water.",
-"start": 59.23,
-"end": 59.476
+"start": 58.76,
+"end": 58.96
 },
 {
 "w": "So",
-"start": 59.656,
-"end": 59.835
+"start": 59.2,
+"end": 59.26
 },
 {
 "w": "today,",
-"start": 59.851,
-"end": 60.096
+"start": 59.26,
+"end": 59.56
 },
 {
 "w": "a",
-"start": 60.177,
-"end": 60.334
+"start": 59.8,
+"end": 59.86
 },
 {
 "w": "pump",
-"start": 60.348,
-"end": 60.571
+"start": 59.86,
+"end": 60.04
 },
 {
 "w": "with",
-"start": 60.591,
-"end": 60.814
+"start": 60.04,
+"end": 60.24
 },
 {
 "w": "no",
-"start": 60.833,
-"end": 61.012
+"start": 60.24,
+"end": 60.5
 },
 {
 "w": "handle",
-"start": 61.028,
-"end": 61.295
+"start": 60.5,
+"end": 60.86
 },
 {
 "w": "still",
-"start": 61.319,
-"end": 61.564
+"start": 60.86,
+"end": 61.18
 },
 {
 "w": "stands",
-"start": 61.585,
-"end": 61.853
+"start": 61.18,
+"end": 61.56
 },
 {
 "w": "on",
-"start": 61.876,
-"end": 62.054
+"start": 61.56,
+"end": 61.76
 },
 {
 "w": "that",
-"start": 62.07,
-"end": 62.293
+"start": 61.76,
+"end": 61.92
 },
 {
 "w": "street,",
-"start": 62.312,
-"end": 62.58
+"start": 61.92,
+"end": 62.22
 },
 {
 "w": "all",
-"start": 62.663,
-"end": 62.864
+"start": 62.38,
+"end": 62.46
 },
 {
 "w": "because",
-"start": 62.882,
-"end": 63.171
+"start": 62.46,
+"end": 62.74
 },
 {
 "w": "one",
-"start": 63.196,
-"end": 63.398
+"start": 62.74,
+"end": 63.06
 },
 {
 "w": "doctor",
-"start": 63.415,
-"end": 63.682
+"start": 63.06,
+"end": 63.38
 },
 {
 "w": "said",
-"start": 63.706,
-"end": 63.929
+"start": 63.38,
+"end": 63.64
 },
 {
 "w": "the",
-"start": 63.948,
-"end": 64.15
+"start": 63.64,
+"end": 63.8
 },
 {
 "w": "killer",
-"start": 64.167,
-"end": 64.433
+"start": 63.8,
+"end": 64.06
 },
 {
 "w": "was",
-"start": 64.457,
-"end": 64.658
+"start": 64.06,
+"end": 64.3
 },
 {
 "w": "hiding",
-"start": 64.675,
-"end": 64.943
+"start": 64.3,
+"end": 64.6
 },
 {
 "w": "inside",
-"start": 64.966,
-"end": 65.233
+"start": 64.6,
+"end": 65.06
 },
 {
 "w": "a",
-"start": 65.257,
-"end": 65.414
+"start": 65.06,
+"end": 65.22
 },
 {
 "w": "water",
-"start": 65.427,
-"end": 65.673
+"start": 65.22,
+"end": 65.44
 },
 {
 "w": "pump\u2026",
-"start": 65.694,
-"end": 65.917
+"start": 65.44,
+"end": 65.72
 }
 ]
