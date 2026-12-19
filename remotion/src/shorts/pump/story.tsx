@@ -56,8 +56,8 @@ export function buildPlan(T: Timeline): Plan {
   </> });
 
   // 2 ── 1854, Soho; 500 dead in ten days; everybody blames the air
-  K(a("You see"), pose(S([-40, 42, 44]), S([4, 0, -2]), 46), { cut: true });
-  K(a("You see", 2), pose(S([-14, 34, 34]), S([6, 0, -2]), 44), { glide: a("In ten days") - a("You see") - 2 });
+  K(a("You see"), pose(S([-34, 30, 34]), S([4, 0, -2]), 46), { cut: true });
+  K(a("You see", 2), pose(S([-12, 24, 26]), S([6, 0, -2]), 44), { glide: a("In ten days") - a("You see") - 2 });
   shots.push({ id: "soho", set: "street", from: a("You see"), render: (f) => <Street f={f} wreaths={8} miasma={1} /> });
   K(a("In ten days"), pose(S([-3.2, 2.6, 2.2]), S([-3.2, 2.9, -7.35]), 36), { cut: true, creep: 0.004 });
   shots.push({ id: "count", set: "street", from: a("In ten days"), render: (f) => {
@@ -86,7 +86,7 @@ export function buildPlan(T: Timeline): Plan {
 
   // 4 ── the doctor knocks on doors and asks about water; the map fills around the pump
   K(a("So one doctor"), pose(S([10.2, 1.7, -0.8]), S([13.3, 1.4, -6.8]), 40), { cut: true, creep: 0.004 });
-  K(a("where did you"), pose(S([11.4, 1.65, -2.4]), S([13.3, 1.45, -6.8]), 34, 3), { glide: 10, creep: 0.005 });
+  K(a("where did you"), pose(S([11.2, 1.65, -2.0]), S([13.3, 1.4, -6.8]), 40, 3), { glide: 10, creep: 0.005 });
   shots.push({ id: "knock", set: "street", from: a("So one doctor"), render: (f) => <>
     <Street f={f} wreaths={15} miasma={0.5} />
     <Actor spec={{ ...DOCTOR, expr: "neutral", pose: f >= a("and asks") ? "hold" : "point", prop: f >= a("and asks") ? "notebook" : "none" }} pos={S([12.7, 0, -6.4])} blink={{ frame: f, seed: 1 }} />
@@ -184,7 +184,7 @@ export function buildPlan(T: Timeline): Plan {
     <Cutaway f={f} seep={0} pump={0} tip={ramp(f, a("tips") - 2, 10)} rot={0} showFeet={f >= a("three feet")} />
     <Actor spec={{ costume: "dress", hair: "bob", color: "#2f4a6a", expr: "neutral" }} pos={C([-2.2, 0, -0.5])} blink={{ frame: f, seed: 80 }} />
   </> });
-  K(a("The bricks"), pose(C([0.2, -2.6, 4.2]), C([0.1, -2.8, 0]), 34), { cut: true, creep: 0.005 });
+  K(a("The bricks"), pose(C([0.3, -2.4, 6.5]), C([0.1, -2.9, 0]), 36), { cut: true, creep: 0.005 });
   K(a("so every pull"), pose(C([0.8, -2.4, 14]), C([0.8, -2.6, 0]), 44), { cut: true });
   K(a("so every pull", 2), pose(C([1.4, -1.2, 11.5]), C([1.6, -1.6, 0]), 44), { glide: a("So today") - a("so every pull") - 2 });
   shots.push({ id: "seep", set: "cutaway", from: a("The bricks"), render: (f) => {

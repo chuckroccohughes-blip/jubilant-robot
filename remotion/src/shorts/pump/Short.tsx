@@ -18,10 +18,10 @@ export const PUMP_FRAMES = timeline.lastFrame;
 // 1854 London: overcast, smoky and warm-leaning; interiors by candle and window light. Today: blue sky.
 const PUMP_LOOK: Partial<Look> = { warmth: 0.02, saturation: 1.05 };
 
-const Lights: React.FC<{ set: PumpSet; modern: boolean }> = ({ set, modern }) => {
+const Lights: React.FC<{ set: PumpSet; modern: boolean; aerial: boolean }> = ({ set, modern, aerial }) => {
   const o = ORIGIN[set];
   const { scene } = useThree();
-  scene.fog = set === "street" ? new THREE.Fog(modern ? "#cfe0ee" : "#b9b39a", modern ? 60 : 10, modern ? 260 : 70)
+  scene.fog = set === "street" ? new THREE.Fog(modern ? "#cfe0ee" : "#b9b39a", modern ? 60 : aerial ? 35 : 10, modern ? 260 : aerial ? 150 : 70)
     : set === "workhouse" ? new THREE.Fog("#c9c2ae", 45, 220) : set === "hampstead" ? new THREE.Fog("#d6e8f6", 60, 380) : null;
   const sun = (pos: [number, number, number], i: number, c = "#fff1dc", shadowSize = 40) => (
     <directionalLight position={[o[0] + pos[0], pos[1], o[2] + pos[2]]} intensity={i} color={c} castShadow shadow-mapSize={[2048, 2048]}
@@ -67,7 +67,7 @@ export const PumpShort: React.FC<{ captions: boolean; motionBlur: boolean; look?
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {fontReady && <ThreeCanvas width={width} height={height} shadows dpr={1} gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: 40, near: 0.05, far: 2000 }}>
-        <Lights set={shot.set} modern={shot.id === "today"} />
+        <Lights set={shot.set} modern={shot.id === "today"} aerial={shot.id === "soho"} />
         {shot.render(frame)}
         <RenderLoop frame={frame} keys={plan.keys} kicks={plan.kicks} look={{ ...DEFAULT_LOOK, ...PUMP_LOOK, ...look }} blur={motionBlur} />
       </ThreeCanvas>}

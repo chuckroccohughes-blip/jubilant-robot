@@ -202,11 +202,12 @@ export const Street: React.FC<{ modern?: boolean; handle?: boolean; handleLift?:
       })}
       {[-14, 2, 18, 34].map((x) => <Lamp key={x} p={[x, 0.2, 5.8]} on={false} />)}
       <Pump p={STREET_PUMP} handle={handle && !modern} handleLift={handleLift} replica={modern} />
-      {modern && <Sign p={[2.5, 0.7, -5.0]} w={1.4} h={0.35} text="JOHN SNOW · 1854" bg="#1d3d6e" fg="#fff" />}
+      {modern && <Sign p={[3.6, 0.35, -5.4]} rotY={-0.3} w={1.1} h={0.3} text="JOHN SNOW · 1854" bg="#1d3d6e" fg="#fff" />}
       {deaths !== null && <Board id="deaths" p={[-3.2, 3.0, -7.35]} w={2.6} h={1.5} text={`DEATHS: ${deaths}`} fg="#f4efe2" bg="#1e2a22" glow={1.3} />}
       {miasma > 0 && Array.from({ length: 8 }, (_, i) => {
         const t = ((f * 0.012 + i / 8) % 1);
         const x = -10 + i * 3.2, z = (i % 2 ? 1 : -1) * 4.8;
+        if (z < 0 && Math.abs(x - STREET_PUMP[0]) < 2.2) return null; // keep the pump clear
         return <MiasmaPuff key={i} p={[x, 0.3 + t * 3.2, z]} s={(0.5 + t * 1.1) * Math.min(1, miasma)} o={Math.sin(t * Math.PI) * miasma} />;
       })}
     </group>
@@ -380,10 +381,10 @@ export const Cutaway: React.FC<{ f: number; seep: number; pump: number; tip: num
       })}
       {/* the seep: dots creeping from cesspool to well */}
       {seep > 0 && seepDots.map((i) => {
-        const t = (i / 40 + f * 0.01) % 1;
+        const t = (i / 40 + f * 0.004) % 1;
         if (t > seep) return null;
         const x = -0.2 + t * 2.4, y = -2.8 - Math.sin(t * Math.PI) * 0.6 - t * 2.4;
-        return <mesh key={i} position={[x, y, 0.08]} material={sewage}><sphereGeometry args={[0.09, 6, 4]} /></mesh>;
+        return <mesh key={i} position={[x, y, 0.08]} material={sewage}><sphereGeometry args={[0.045, 6, 4]} /></mesh>;
       })}
       {/* 3 ft marker */}
       {showFeet && <>
