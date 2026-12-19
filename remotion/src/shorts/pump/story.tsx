@@ -6,7 +6,7 @@ import { Actor, FxCard, walk } from "../../engine/Actors";
 import { CamKey, Pose } from "../../engine/camera";
 import { Timeline, V3, easeOut, ramp } from "../../engine/timing";
 import { ToonSpec } from "../../engine/toon";
-import { BoardRoom, Brewery, Cutaway, Hampstead, PumpSet, STREET_PUMP, Street, Study, Workhouse, at } from "./sets";
+import { BoardRoom, Brewery, Cutaway, Hampstead, MiasmaPuff, PumpSet, STREET_PUMP, Street, Study, Workhouse, at } from "./sets";
 
 export type Shot = { id: string; set: PumpSet; from: number; render: (f: number) => React.ReactNode };
 export type Plan = { shots: Shot[]; keys: CamKey[]; kicks: number[]; flashes: number[] };
@@ -56,9 +56,19 @@ export function buildPlan(T: Timeline): Plan {
   </> });
 
   // 2 ── 1854, Soho; 500 dead in ten days; everybody blames the air
-  K(a("You see"), pose(S([-34, 30, 34]), S([4, 0, -2]), 46), { cut: true });
-  K(a("You see", 2), pose(S([-12, 24, 26]), S([6, 0, -2]), 44), { glide: a("In ten days") - a("You see") - 2 });
-  shots.push({ id: "soho", set: "street", from: a("You see"), render: (f) => <Street f={f} wreaths={8} miasma={1} /> });
+  K(a("You see"), pose(S([-34, 24, 0]), S([8, 0, 0]), 46), { cut: true });
+  K(a("You see", 2), pose(S([-14, 13, 0.5]), S([12, 0.5, -0.5]), 44), { glide: a("In ten days") - a("You see") - 2 });
+  shots.push({ id: "soho", set: "street", from: a("You see"), render: (f) => <>
+    <Street f={f} wreaths={8} miasma={1} />
+    {Array.from({ length: 8 }, (_, i) => {
+      const w = walk(f, a("You see") - 20, a("In ten days") + 20, S([-6 + i * 3.4, 0, (i % 2 ? 3 : -3.4)]), S([-6 + i * 3.4 + (i % 2 ? 6 : -6), 0, (i % 2 ? 3 : -3.4)]));
+      return <Actor key={i} spec={{ ...FOLK[i % 6], pose: "walk", phase: (w.phase + i * 3) % 8, expr: "worried", prop: i % 3 === 0 ? "hanky" : "none" }} pos={w.pos} flip={i % 2 === 0} />;
+    })}
+    {Array.from({ length: 10 }, (_, i) => {
+      const t = ((f * 0.01 + i / 10) % 1);
+      return <MiasmaPuff key={"m" + i} p={S([-12 + i * 3.6, 0.4 + t * 5, (i % 2 ? 4.4 : -4.4)])} s={0.8 + t * 1.5} o={Math.sin(t * Math.PI)} />;
+    })}
+  </> });
   K(a("In ten days"), pose(S([-3.2, 2.6, 2.2]), S([-3.2, 2.9, -7.35]), 36), { cut: true, creep: 0.004 });
   shots.push({ id: "count", set: "street", from: a("In ten days"), render: (f) => {
     const n = Math.round(500 * ramp(f, a("ten days") + 2, a("are dead") - a("ten days")));
@@ -166,11 +176,19 @@ export function buildPlan(T: Timeline): Plan {
   </> });
 
   // 7 ── reveal: cholera doesn't float, it swims
-  K(a("You see#2"), pose(S([3.6, 1.6, 1.4]), S([9, 1.6, -4.8]), 42), { cut: true, creep: 0.004 });
-  shots.push({ id: "float", set: "street", from: a("You see#2"), render: (f) => <>
-    <Street f={f} wreaths={15} miasma={1 - ramp(f, a("doesn't float") + 4, 8)} handle={false} />
-    <FxCard kind="cross" pos={S([7.6, 1.8, -3.2])} size={1.6} pop={ramp(f, a("float") - 1, 5)} />
-  </> });
+  K(a("You see#2"), pose(S([6.2, 1.6, 0.8]), S([10.6, 1.5, -5.4]), 40), { cut: true, creep: 0.005 });
+  shots.push({ id: "float", set: "street", from: a("You see#2"), render: (f) => {
+    const fade = 1 - ramp(f, a("float") + 3, 8);
+    return <>
+      <Street f={f} wreaths={15} miasma={0} handle={false} />
+      {GENTS.slice(0, 2).map((g, i) => <Actor key={i} spec={{ ...g, expr: f >= a("float") + 3 ? "shocked" : "worried", pose: "hold", prop: "hanky" }} pos={S([10 + i * 1.3, 0, -6.0])} blink={{ frame: f, seed: 10 + i }} />)}
+      {fade > 0.02 && Array.from({ length: 7 }, (_, i) => {
+        const t = ((f * 0.012 + i / 7) % 1);
+        return <MiasmaPuff key={i} p={S([9.2 + (i % 4) * 0.9, 0.3 + t * 2.6, -4.9 - (i % 3) * 0.3])} s={(0.5 + t * 0.9)} o={Math.sin(t * Math.PI) * fade} />;
+      })}
+      <FxCard kind="cross" pos={S([10.6, 1.6, -4.6])} size={1.7} pop={ramp(f, a("doesn't float"), 5)} />
+    </>;
+  } });
   K(a("It swims"), pose(C([2.5, -5.6, 4.2]), C([2.5, -6.0, 0]), 36), { cut: true, creep: 0.005 });
   shots.push({ id: "swims", set: "cutaway", from: a("It swims"), render: (f) => <>
     <Cutaway f={f} seep={0} pump={0} tip={0} rot={0} showFeet={false} />
@@ -184,7 +202,7 @@ export function buildPlan(T: Timeline): Plan {
     <Cutaway f={f} seep={0} pump={0} tip={ramp(f, a("tips") - 2, 10)} rot={0} showFeet={f >= a("three feet")} />
     <Actor spec={{ costume: "dress", hair: "bob", color: "#2f4a6a", expr: "neutral" }} pos={C([-2.2, 0, -0.5])} blink={{ frame: f, seed: 80 }} />
   </> });
-  K(a("The bricks"), pose(C([0.3, -2.4, 6.5]), C([0.1, -2.9, 0]), 36), { cut: true, creep: 0.005 });
+  K(a("The bricks"), pose(C([0.05, -2.45, 2.0]), C([-0.2, -2.55, 0]), 36), { cut: true, creep: 0.005 });
   K(a("so every pull"), pose(C([0.8, -2.4, 14]), C([0.8, -2.6, 0]), 44), { cut: true });
   K(a("so every pull", 2), pose(C([1.4, -1.2, 11.5]), C([1.6, -1.6, 0]), 44), { glide: a("So today") - a("so every pull") - 2 });
   shots.push({ id: "seep", set: "cutaway", from: a("The bricks"), render: (f) => {

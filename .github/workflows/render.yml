@@ -8,11 +8,14 @@ on:
       short: { description: "which short (airport, pump)", default: "pump" }
       chunks: { description: "parallel chunks", default: "24" }
       scale: { description: "1 = 1080x1920", default: "1" }
+      only_chunks: { description: "patch: re-render only these chunks, e.g. 1,2,17 (blank = all)", default: "" }
+      base_run: { description: "patch: run id whose chunks fill in the rest", default: "" }
   push:
     branches: [main]
     paths: ["render-request.txt"]
 permissions:
   contents: write
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -23,6 +26,7 @@ jobs:
       file: ${{ steps.n.outputs.file }}
       chunks: ${{ steps.n.outputs.chunks }}
       matrix: ${{ steps.n.outputs.matrix }}
+      base_run: ${{ steps.n.outputs.base_run }}
     steps:
       - uses: actions/checkout@v4
       - id: n
@@ -40,7 +44,12 @@ jobs:
           F=$(python3 -c "import json,math;W=json.load(open('remotion/src/shorts/$S/words.json'));print(math.ceil(W[-1]['end']*30)+2)")
           echo "frames=$F" >> "$GITHUB_OUTPUT"
           echo "chunks=$C" >> "$GITHUB_OUTPUT"
-          echo "matrix=$(python3 -c "import json;print(json.dumps({'chunk':list(range($C))}))")" >> "$GITHUB_OUTPUT"
+          ONLY="${{ github.event.inputs.only_chunks }}"; [ -z "$ONLY" ] && ONLY=$(sed -n 's/^chunks=//p' render-request.txt | head -1)
+          BASE="${{ github.event.inputs.base_run }}"; [ -z "$BASE" ] && BASE=$(sed -n 's/^base_run=//p' render-request.txt | head -1)
+          if [ -n "$ONLY" ] && [ -z "$BASE" ]; then echo "only_chunks needs base_run"; exit 1; fi
+          echo "base_run=$BASE" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(python3 -c "import json;o='$ONLY';print(json.dumps({'chunk':[int(x) for x in o.split(',')] if o else list(range($C))}))")" >> "$GITHUB_OUTPUT"
+          echo "patch: ${ONLY:-none} on base ${BASE:-none}"
           echo "$F frames in $C chunks"
   render:
     needs: plan
@@ -75,8 +84,14 @@ jobs:
       OUT: ${{ needs.plan.outputs.file }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { pattern: "chunk-*", merge-multiple: true, path: chunks }
+      - name: Chunks kept from the base render (patch mode)
+        if: needs.plan.outputs.base_run != ''
+        uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", merge-multiple: true, path: chunks, run-id: "${{ needs.plan.outputs.base_run }}", github-token: "${{ github.token }}" }
+      - name: Chunks rendered in this run
+        uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", merge-multiple: true, path: chunks_new }
+      - run: mkdir -p chunks && cp -f chunks_new/*.mp4 chunks/ && ls -la chunks | head -40 && test $(ls chunks/*.mp4 | wc -l) -eq ${{ needs.plan.outputs.chunks }}
       - name: Stitch and add the soundtrack
         run: |
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)

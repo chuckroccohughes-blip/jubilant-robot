@@ -1,3 +1,5 @@
 short=pump
-Change this file (any edit) to start a new render. short=airport or short=pump.
-Last request: 2026-12-19T19:14:38Z
+chunks=1,2,3,17,20
+base_run=50528474091
+Change this file (any edit) to start a render. short=airport|pump. For a patch, list chunks= and base_run=; delete both lines for a full render.
+Last request: 2026-12-19T20:36:49Z

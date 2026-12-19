@@ -215,7 +215,7 @@ export const Street: React.FC<{ modern?: boolean; handle?: boolean; handleLift?:
 };
 
 const miasmaMat = new Map<number, THREE.MeshBasicMaterial>();
-const MiasmaPuff: React.FC<{ p: V3; s: number; o: number }> = ({ p, s, o }) => {
+export const MiasmaPuff: React.FC<{ p: V3; s: number; o: number }> = ({ p, s, o }) => {
   const key = Math.round(o * 20);
   let m = miasmaMat.get(key);
   if (!m) { m = new THREE.MeshBasicMaterial({ color: new THREE.Color("#9fc070").multiplyScalar(1.4), transparent: true, opacity: key / 20 * 0.38, depthWrite: false }); miasmaMat.set(key, m); }
@@ -354,9 +354,9 @@ export const Cutaway: React.FC<{ f: number; seep: number; pump: number; tip: num
   const soil = color("#9a7550", 0.95);
   const soil2 = color("#87643f", 0.95);
   const water = std("wellwater", () => ({ color: "#3d6f8f", roughness: 0.1, metalness: 0.1, emissive: new THREE.Color("#0f2a40"), emissiveIntensity: 0.5 }));
-  const sewage = color("#6b6a2a", 0.4);
+  const sewage = color("#5a5220", 0.4);
   const brick = std("cutbrick", () => ({ map: ctex("cutbricks", 256, 256, (g) => bricks(g, 256, 256, "#8a4b36", 5), [2, 3]), roughness: 0.9 }));
-  const seepDots = useMemo(() => Array.from({ length: 40 }, (_, i) => i), []);
+  const seepDots = useMemo(() => Array.from({ length: 70 }, (_, i) => i), []);
   return (
     <group position={ORIGIN.cutaway}>
       <SkyDome center={[0, 0, 0]} />
@@ -373,18 +373,21 @@ export const Cutaway: React.FC<{ f: number; seep: number; pump: number; tip: num
       <Box p={[-3.2, 3, -2]} s={[6, 6, 4]} m={color("#86573f", 0.9)} cast={false} />
       <mesh position={[-1.2, -1.8, 0.02]} material={color("#2a2018", 0.9)}><boxGeometry args={[1.8, 3.4, 0.02]} /></mesh>
       <mesh position={[-1.2, -2.6, 0.04]} material={sewage}><boxGeometry args={[1.6, 1.6, 0.02]} /></mesh>
-      {/* brick lining, rotted gaps on the side facing the well */}
-      {Array.from({ length: 12 }, (_, i) => {
-        const y = -3.4 + (i % 6) * 0.55, side = i < 6 ? -1 : 1;
-        if (side === 1 && rot > 0 && i % 2 === 0) return null;
-        return <mesh key={i} position={[-1.2 + side * 0.95, y, 0.06]} material={brick}><boxGeometry args={[0.18, 0.5, 0.04]} /></mesh>;
+      {/* brick lining seen in cross-section: two columns of small bricks per wall, rotted gaps on the well side */}
+      {Array.from({ length: 2 * 2 * 50 }, (_, i) => {
+        const side = i < 100 ? -1 : 1, col = Math.floor((i % 100) / 50), row = i % 50;
+        const y = -3.45 + row * 0.058, x = -1.2 + side * (0.86 + col * 0.095) + (row % 2 ? 0.02 : 0);
+        const hr = Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1;
+        if (side === 1 && rot > 0 && y < -1.6 && hr < 0.38) return null; // rotted out
+        return <mesh key={i} position={[x, y, 0.06]} rotation={[0, 0, side === 1 && rot > 0 ? (hr - 0.5) * 0.25 : 0]} material={brick}><boxGeometry args={[0.088, 0.05, 0.04]} /></mesh>;
       })}
       {/* the seep: dots creeping from cesspool to well */}
       {seep > 0 && seepDots.map((i) => {
-        const t = (i / 40 + f * 0.004) % 1;
+        const t = (i / 70 + f * 0.004) % 1;
         if (t > seep) return null;
-        const x = -0.2 + t * 2.4, y = -2.8 - Math.sin(t * Math.PI) * 0.6 - t * 2.4;
-        return <mesh key={i} position={[x, y, 0.08]} material={sewage}><sphereGeometry args={[0.045, 6, 4]} /></mesh>;
+        const lane = (i % 5) * 0.22;
+        const x = -0.34 + t * 2.75, y = -2.4 - lane - Math.sin(t * Math.PI) * 0.4 - t * 2.6;
+        return <mesh key={i} position={[x, y, 0.09]} material={sewage}><sphereGeometry args={[0.022 + (i % 3) * 0.006, 6, 4]} /></mesh>;
       })}
       {/* 3 ft marker */}
       {showFeet && <>
