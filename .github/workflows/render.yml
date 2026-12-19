@@ -1,0 +1,94 @@
+# Step 2: render the short in parallel chunks on GitHub's machines (no GPU: software WebGL),
+# stitch the chunks, add the soundtrack, publish the MP4 as a Release and on the `output` branch.
+# Start it from the Actions tab (Run workflow) or by changing render-request.txt.
+name: 2 · Render video
+on:
+  workflow_dispatch:
+    inputs:
+      chunks: { description: "parallel chunks", default: "24" }
+      scale: { description: "1 = 1080x1920", default: "1" }
+  push:
+    branches: [main]
+    paths: ["render-request.txt"]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      frames: ${{ steps.n.outputs.frames }}
+      chunks: ${{ steps.n.outputs.chunks }}
+      matrix: ${{ steps.n.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: |
+          C="${{ github.event.inputs.chunks || '24' }}"
+          F=$(python3 -c "import json,math;W=json.load(open('remotion/src/shorts/airport/words.json'));print(math.ceil(W[-1]['end']*30)+2)")
+          echo "frames=$F" >> "$GITHUB_OUTPUT"
+          echo "chunks=$C" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(python3 -c "import json;print(json.dumps({'chunk':list(range($C))}))")" >> "$GITHUB_OUTPUT"
+          echo "$F frames in $C chunks"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: remotion/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: remotion
+      - name: Render frames for this chunk
+        working-directory: remotion
+        run: |
+          F=${{ needs.plan.outputs.frames }}; C=${{ needs.plan.outputs.chunks }}; K=${{ matrix.chunk }}
+          S=$(( K * F / C )); E=$(( (K + 1) * F / C - 1 ))
+          N=$(printf "%03d" $K)
+          echo "chunk $K: frames $S-$E"
+          npx remotion render src/index.ts AirportShort ../chunk_$N.mp4 --frames=$S-$E \
+            --scale=${{ github.event.inputs.scale || '1' }} --gl=swangle --concurrency=1 --timeout=240000 \
+            --codec=h264 --crf=10 --muted --browser-executable=/usr/bin/google-chrome \
+            --props='{"captions":true,"motionBlur":true}' --log=info
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chunk }}", path: "chunk_*.mp4", retention-days: 3 }
+  stitch:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", merge-multiple: true, path: chunks }
+      - name: Stitch and add the soundtrack
+        run: |
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          ls chunks | sort | sed "s|^|file 'chunks/|; s|$|'|" > list.txt
+          cat list.txt
+          F=${{ needs.plan.outputs.frames }}
+          DUR=$(python3 -c "print($F/30)")
+          ffmpeg -y -f concat -safe 0 -i list.txt -i remotion/public/airport/mix.wav -map 0:v:0 -map 1:a:0 \
+            -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -ar 48000 \
+            -t "$DUR" -movflags +faststart why-houston-made-you-walk-farther.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,nb_frames -of compact why-houston-made-you-walk-farther.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: final-video, path: why-houston-made-you-walk-farther.mp4 }
+      - name: Publish as a Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "render-${{ github.run_number }}" why-houston-made-you-walk-farther.mp4 \
+            --title "Why Houston Made You Walk Farther (render ${{ github.run_number }})" \
+            --notes "1080x1920, 30 fps, ${{ needs.plan.outputs.frames }} frames. Rendered by GitHub Actions."
+      - name: Put the video on the output branch
+        run: |
+          cp why-houston-made-you-walk-farther.mp4 /tmp/v.mp4
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan output
+          git rm -rfq .
+          cp /tmp/v.mp4 why-houston-made-you-walk-farther.mp4
+          git add why-houston-made-you-walk-farther.mp4
+          git commit -m "Render ${{ github.run_number }}"
+          git push -f origin output
